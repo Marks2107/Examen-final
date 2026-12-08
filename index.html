@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RutaLibre - Parques, Plazas y Recreación</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Barra de navegación superior -->
+  <header class="navbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>RutaLibre</h1>
+    </div>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-screen="screen-1">1. Explorar y Recomendar</button>
+      <button class="tab-btn" data-screen="screen-2">2. Planificador y Destacados</button>
+      <button class="tab-btn" data-screen="screen-3">3. Asistente de Voz</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== PANTALLA 1 ==================== -->
+    <section id="screen-1" class="screen active">
+      <div class="grid-screen-1">
+        
+        <!-- Parte Izquierda: Buscador y Sugerencias Transparentes -->
+        <div class="col-left">
+          <div class="search-box-defined">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="search-input" placeholder="Buscar parque, plaza, mirador..." value="Parque El Olivar">
+          </div>
+
+          <div class="suggestions-area">
+            <span class="label-small">Sugerencias de búsqueda:</span>
+            <div class="suggestions-list" id="suggestions-list">
+              <div class="transparent-card" data-place="olivar">Parque El Olivar - San Isidro</div>
+              <div class="transparent-card" data-place="kennedy">Parque Kennedy - Miraflores</div>
+              <div class="transparent-card" data-place="plazaMayor">Plaza Mayor de Lima</div>
+              <div class="transparent-card" data-place="malecon">Malecón Cisneros y Parque del Amor</div>
+              <div class="transparent-card" data-place="barranco">Puente de los Suspiros y Plaza Chabuca</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Centro: Nube de Datos del Sitio Seleccionado -->
+        <div class="col-center">
+          <div class="info-cloud">
+            <span class="badge-blue">Datos del Sitio</span>
+            <h2 id="cloud-title">Parque El Olivar</h2>
+            <p id="cloud-desc">Bosque histórico con más de 1,600 olivos centenarios, lagunas artificiales, senderos peatonales y zonas tranquilas para lectura o paseo.</p>
+            <div class="cloud-meta">
+              <div><strong>Categoría:</strong> <span id="cloud-cat">Parque Ecológico</span></div>
+              <div><strong>Horario:</strong> <span id="cloud-hours">06:00 AM - 10:00 PM</span></div>
+              <div><strong>Entrada:</strong> <span id="cloud-entry">Gratuita</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Parte Derecha: Sección de Recomendaciones -->
+        <div class="col-right">
+          <div class="panel-card">
+            <h3>Recomendaciones</h3>
+            <p class="subtitle">Haz clic para ver los datos en la nube</p>
+            <div class="rec-list" id="rec-list">
+              <div class="rec-item active" data-place="olivar">
+                <strong>Parque El Olivar</strong>
+                <span>Naturaleza • Tranquilo</span>
+              </div>
+              <div class="rec-item" data-place="kennedy">
+                <strong>Parque Kennedy</strong>
+                <span>Plaza • Cultura y gastronomía</span>
+              </div>
+              <div class="rec-item" data-place="malecon">
+                <strong>Malecón de Miraflores</strong>
+                <span>Mirador • Ciclismo y vista al mar</span>
+              </div>
+              <div class="rec-item" data-place="plazaMayor">
+                <strong>Plaza Mayor</strong>
+                <span>Histórico • Arquitectura colonial</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 2 ==================== -->
+    <section id="screen-2" class="screen">
+      <div class="grid-screen-2">
+        
+        <!-- Zona Principal (Izquierda + Centro) -->
+        <div class="main-planner-area">
+          
+          <!-- Fila Superior: Generar Plan + 3 Cuadros (Validar, Borrar, Editar) -->
+          <div class="top-action-bar">
+            <button id="btn-generate-plan" class="generate-box">
+              <span>+ Generar Plan</span>
+            </button>
+
+            <div class="crud-boxes">
+              <button class="action-square" id="btn-validate">Validar</button>
+              <button class="action-square" id="btn-edit">Editar</button>
+              <button class="action-square danger" id="btn-delete">Borrar</button>
+            </div>
+          </div>
+
+          <!-- Fila Inferior: Izquierda (Precio y Detalles) + Centro (Resultados) -->
+          <div class="bottom-planner-content">
+            
+            <!-- Costado Izquierdo de Resultados: 2 Cuadros (Precio y Detalles) -->
+            <div class="left-details-stack">
+              <div class="detail-box">
+                <h4>Info de Precio</h4>
+                <p class="price-tag" id="plan-price">S/ 15.00</p>
+                <span id="plan-price-note">Ingreso libre + movilidad y snack ligero.</span>
+              </div>
+              <div class="detail-box">
+                <h4>Info en Detalles</h4>
+                <ul class="detail-list" id="plan-details">
+                  <li>Duración estimada: 3 horas</li>
+                  <li>Punto de inicio: Parque El Olivar</li>
+                  <li>Nivel de caminata: Moderado</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Cuadro de Resultados -->
+            <div class="results-box">
+              <div class="results-header">
+                <h3>Resultados del Plan</h3>
+                <span class="status-pill" id="plan-status">Borrador listo</span>
+              </div>
+              <div id="plan-result-content" class="result-body">
+                <p><strong>Itinerario sugerido:</strong></p>
+                <p>1. 15:00 - Recorrido por senderos del Parque El Olivar.</p>
+                <p>2. 16:30 - Caminata hacia Óvalo Gutiérrez para café.</p>
+                <p>3. 17:30 - Descanso en Plaza San Martín / Parque Kennedy.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Parte Derecha: Apartado de Destacados (Más Visitados) -->
+        <aside class="right-featured">
+          <div class="panel-card full-height">
+            <h3>Destacados</h3>
+            <p class="subtitle">Lugares más visitados</p>
+            <div class="featured-list">
+              <div class="featured-item">
+                <span class="rank">#1</span>
+                <div>
+                  <strong>Circuito Mágico del Agua</strong>
+                  <small>14,200 visitas esta semana</small>
+                </div>
+              </div>
+              <div class="featured-item">
+                <span class="rank">#2</span>
+                <div>
+                  <strong>Parque Kennedy</strong>
+                  <small>11,850 visitas esta semana</small>
+                </div>
+              </div>
+              <div class="featured-item">
+                <span class="rank">#3</span>
+                <div>
+                  <strong>Plaza de Armas / Mayor</strong>
+                  <small>9,400 visitas esta semana</small>
+                </div>
+              </div>
+              <div class="featured-item">
+                <span class="rank">#4</span>
+                <div>
+                  <strong>Parque de la Exposición</strong>
+                  <small>7,900 visitas esta semana</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 3 ==================== -->
+    <section id="screen-3" class="screen">
+      
+      <!-- Fila Superior: Izquierda (Pedir Ayuda) y Medio (Micrófono + Te escuchamos) -->
+      <div class="voice-top-bar">
+        <button class="help-trigger" id="btn-help">
+          <span class="help-icon">?</span>
+          <span>Pedir ayuda</span>
+        </button>
+
+        <div class="mic-center-box" id="btn-mic">
+          <div class="mic-circle">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="23"></line>
+              <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+          </div>
+          <span class="listening-text" id="mic-label">Te escuchamos</span>
+        </div>
+
+        <div class="spacer"></div>
+      </div>
+
+      <!-- Fila Inferior de 3 Columnas -->
+      <div class="grid-screen-3">
+        
+        <!-- Izquierda (Debajo de Pedir Ayuda): Detalle de Información -->
+        <div class="panel-card">
+          <h3>Detalle de Información</h3>
+          <p id="voice-help-detail" class="info-text">
+            Presiona el micrófono y di frases como: <em>"Recomiéndame una plaza tranquila"</em> o <em>"Parques cerca de Miraflores sin costo"</em>.
+          </p>
+        </div>
+
+        <!-- Medio (Debajo del Micrófono): Cuadro de Resultados -->
+        <div class="panel-card highlight-border">
+          <h3>Resultados</h3>
+          <div id="voice-results-box" class="voice-result-content">
+            <p class="transcript">Comando detectado: <strong>"Buscando parques con áreas verdes y bancas..."</strong></p>
+            <div class="voice-match">
+              <h4>Parque Castilla (Lince)</h4>
+              <p>Ideal para caminatas largas, cuenta con zona de lectura y laguna ecológica.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Derecha: Cuadro de Datos -->
+        <div class="panel-card">
+          <h3>Cuadro de Datos</h3>
+          <div class="data-rows" id="voice-data-box">
+            <div class="data-row"><span>Distrito:</span> <strong>Lince</strong></div>
+            <div class="data-row"><span>Aforo actual:</span> <strong>Bajo (25%)</strong></div>
+            <div class="data-row"><span>Distancia:</span> <strong>1.8 km</strong></div>
+            <div class="data-row"><span>Pet Friendly:</span> <strong>Sí</strong></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
